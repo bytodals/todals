@@ -1853,7 +1853,8 @@ button:focus-visible {
   }
 
   .public-hero__code {
-    justify-self: start;
+    justify-self:end;
+    padding: 20px;
   }
 
   .portfolio-nav__inner {
