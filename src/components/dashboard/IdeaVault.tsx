@@ -17,7 +17,6 @@ export function IdeaVault({ ideas = [] }: IdeaVaultProps) {
     <section className="dashboard-module idea-vault">
       <div className="module-header">
         <div>
-          <p className="site-kicker">VAULT</p>
           <h2>Ideas</h2>
         </div>
         <Link href="/dashboard/ideas" className="site-link">
@@ -41,7 +40,7 @@ export function IdeaVault({ ideas = [] }: IdeaVaultProps) {
           </div>
         ) : (
           <div className="empty-state">
-            <p>No ideas yet. Dump your thoughts here.</p>
+            <p>Dump your thoughts here.</p>
             <Link href="/dashboard/ideas/new" className="site-button site-button--ghost">
               Add an idea
             </Link>

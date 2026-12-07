@@ -31,9 +31,7 @@ export default function LoginPage() {
   return (
     <section className="auth-shell">
       <article className="auth-card">
-        <p className="site-kicker">PRIVATE_LOGIN</p>
         <h1 className="auth-card__title">Login</h1>
-        <p className="site-copy">private workspace.</p>
 
         <form className="auth-form" onSubmit={onSubmit}>
           <label>

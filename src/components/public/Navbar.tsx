@@ -15,8 +15,11 @@ export function Navbar() {
               {item.label}
             </Link>
           ))}
-
         </nav>
+
+        <Link href="/contact" className="portfolio-nav__contact">
+          Initiate contact <span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </header>
   )

@@ -8,38 +8,59 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        title="a prophecy gone slightly wrong"
-        eyebrow="CHRONICALLY ONLINE"
-        summary="Content. Context. Contradictions."
+        title="todals"
+        eyebrow="A PERSONAL ARCHIVE"
+        summary="A living archive for the beautifully unfinished. Notes from the margins of being chronically ill, chronically online, and still becoming."
       />
 
+      <div className="archive-ribbon" aria-label="Memento mori. Memento vivere. Restricted archive. UX / UI engineering.">
+        <div className="archive-ribbon__track">
+          <div className="archive-ribbon__set">
+            <span className="archive-ribbon__gothic">memento mori</span>
+            <span className="archive-ribbon__mono">MEMENTO VIVERE</span>
+            <span className="archive-ribbon__gothic">restricted archive</span>
+            <span className="archive-ribbon__mono">UX / UI ENGINEERING</span>
+          </div>
+          <div className="archive-ribbon__set" aria-hidden="true">
+            <span className="archive-ribbon__gothic">memento mori</span>
+            <span className="archive-ribbon__mono">MEMENTO VIVERE</span>
+            <span className="archive-ribbon__gothic">restricted archive</span>
+            <span className="archive-ribbon__mono">UX / UI ENGINEERING</span>
+          </div>
+        </div>
+      </div>
+
       <section className="site-shell site-section">
-        <div className="site-card public-statement">
-          <p className="site-kicker">WHO_I_AM</p>
-          <div className="public-statement__content">
-            <p>
-              I exist in fragments across screens
-              <br /> thoughts half-formed and observations mid-thought, the specific loneliness of being visible to thousands while mostly unavailable to all of them.
+        <div className="public-manifesto">
+          <div className="public-manifesto__heading">
+            <h2>Memento<br /><em>vivere.</em></h2>
+            <p className="public-manifesto__translation">[ remember to live ]</p>
+          </div>
+          <div className="public-manifesto__body">
+            <p className="public-manifesto__lead">
+              A small corner of the internet for thoughts that refuse to stay in one place.
             </p>
             <p>
-              Chronically ill and chronically online. That contradiction isn't a bug; it's where the work lives.
+              I exist in fragments across screens: thoughts half-formed, observations mid-thought, and the strange tenderness of being visible while still keeping parts of yourself private.
             </p>
             <p>
-              This space is where those pieces collect. What you're seeing is real, unfinished, and probably more honest than it should be.
+              This is where those contradictions, curiosities, and works-in-progress get to live.
             </p>
+            <Link href="/about" className="site-link site-button--ghost">
+             more about me <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="site-shell site-section">
+      <section className="site-shell site-section" id="work">
         <div className="site-shell__heading">
           <div>
-            <p className="site-kicker">RECENT</p>
-            <h2>Selected pieces</h2>
+                 <h2>Selected works</h2>
           </div>
 
           <Link href="/work" className="site-link site-button--ghost">
-            View archive
+            Enter the archive <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
@@ -55,8 +76,7 @@ export default function HomePage() {
       <section className="site-shell site-section">
         <div className="site-shell__heading">
           <div>
-            <p className="site-kicker">ELSEWHERE</p>
-            <h2>Find me in the feeds</h2>
+              <h2>Notes from elsewhere</h2>
           </div>
         </div>
 
@@ -70,10 +90,10 @@ export default function HomePage() {
           <Link href="https://tiktok.com/@todals" className="social-link">
             TikTok
           </Link>
-          <Link href="https://throne.com/todals" className="social-link">
-            Support
+             <Link href="https://pinterest.com/bytodals" className="social-link">
+            Pinterest
           </Link>
-          <Link href="https://ko-fi.com/todals" className="social-link">
+                   <Link href="https://ko-fi.com/todals" className="social-link">
             Ko-fi
           </Link>
         </div>
@@ -81,12 +101,11 @@ export default function HomePage() {
 
       <section className="site-shell site-section">
         <div className="site-card public-footer-cta">
-          <p className="site-kicker">CTA</p>
-          <h2>Want to collaborate?</h2>
-          <p className="site-copy">Or just send a message. Either way, I read everything.</p>
+            <h2>Leave a little<br /><em>room for wonder.</em></h2>
+          <p className="site-copy">Have a thought, a question, or something you want to make together? My inbox is open.</p>
           <div className="site-actions">
-            <Link href="/contact" className="site-button site-button--primary">Contact me</Link>
-                    </div>
+            <Link href="/contact" className="site-button site-button--primary">Start a conversation <span aria-hidden="true">↗</span></Link>
+          </div>
         </div>
       </section>
     </>

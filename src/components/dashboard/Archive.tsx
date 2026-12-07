@@ -18,8 +18,7 @@ export function Archive({ posts = [] }: ArchiveProps) {
     <section className="dashboard-module archive">
       <div className="module-header">
         <div>
-          <p className="site-kicker">ARCHIVE</p>
-          <h2>Your posts</h2>
+               <h2>Your posts</h2>
         </div>
         <Link href="/dashboard/archive" className="site-link">
           Browse
@@ -44,7 +43,7 @@ export function Archive({ posts = [] }: ArchiveProps) {
           </div>
         ) : (
           <div className="empty-state">
-            <p>Sync your posts to see your archive.</p>
+            <p>Sync posts to see archive.</p>
             <Link href="/dashboard/archive/sync" className="site-button site-button--ghost">
               Connect platforms
             </Link>

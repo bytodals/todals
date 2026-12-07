@@ -1,21 +1,27 @@
-import { testimonials } from '@/lib/constants'
-
 export function SocialProof() {
   return (
-    <section className="site-shell site-section">
-      <div className="social-strip site-card">
-        <span>Featured in a small but growing network of creative work</span>
-        <span>Trusted for clear design thinking</span>
-        <span>Mobile-first by default</span>
+    <section className="site-shell site-section public-practice">
+      <div className="public-practice__banner">
+        <p className="site-kicker">A SMALL CREATIVE PRACTICE</p>
+        <h2>Refuge in craft.</h2>
       </div>
 
-      <div className="site-grid site-grid--two">
-        {testimonials.map((item) => (
-          <article key={item.author} className="site-card">
-            <p className="site-copy">“{item.quote}”</p>
-            <p className="muted">{item.author}</p>
-          </article>
-        ))}
+      <div className="public-practice__grid">
+        <article className="public-practice__item">
+          <span className="public-practice__number">01 / ATTENTION</span>
+          <h3>Notice the small things.</h3>
+          <p>Everyday details, quiet rituals, and the odd little moments worth keeping.</p>
+        </article>
+        <article className="public-practice__item">
+          <span className="public-practice__number">02 / PROCESS</span>
+          <h3>Make without rushing.</h3>
+          <p>Ideas can take their time. This archive leaves room for drafts and detours.</p>
+        </article>
+        <article className="public-practice__item">
+          <span className="public-practice__number">03 / PRESENCE</span>
+          <h3>Stay a little curious.</h3>
+          <p>For finding connection, meaning, and a softer way through the noise.</p>
+        </article>
       </div>
     </section>
   )

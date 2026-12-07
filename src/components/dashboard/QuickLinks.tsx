@@ -52,7 +52,6 @@ export function QuickLinks({ links = DEFAULT_LINKS }: QuickLinksProps) {
     <section className="dashboard-module quick-links">
       <div className="module-header">
         <div>
-          <p className="site-kicker">TOOLS</p>
           <h2>Quick links</h2>
         </div>
       </div>

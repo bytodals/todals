@@ -4,7 +4,7 @@ import { socialLinks, siteName } from '@/lib/constants'
 export function Footer() {
   return (
     <footer className="site-shell site-section site-footer">
-      <div className="site-card site-footer__inner">
+      <div className="site-footer__inner">
         <p className="muted">© {new Date().getFullYear()} {siteName}</p>
 
         <div className="site-footer__links">

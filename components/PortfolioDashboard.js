@@ -374,7 +374,7 @@ export default function PortfolioDashboard() {
             </div>
             <h1 className="dashboard-sidebar__title">Hello, {name}.</h1>
             <p className="dashboard-sidebar__text">
-              This is your private command center for tasks, photos, and content ideas.
+              Private command center for tasks, photos, and content ideas.
             </p>
           </div>
 
@@ -398,8 +398,7 @@ export default function PortfolioDashboard() {
             <div className="dashboard-toolbar">
               <div>
                 <div className="dashboard-status-pill">Private workspace</div>
-                <h2 style={{ margin: '0.75rem 0' }}>Your planning dashboard is ready.</h2>
-                <p className="dashboard-note">
+                              <p className="dashboard-note">
                   Real Instagram publishing requires official Meta API access later. For now, this app helps you organize content, build captions, and prepare uploads.
                 </p>
               </div>
@@ -418,13 +417,11 @@ export default function PortfolioDashboard() {
           </article>
 
           <section id="tasks" className="dashboard-section">
-            <div className="dashboard-section__header">
-              <div>
+                          <div>
                 <h3 className="dashboard-section__title">To-do list</h3>
                 <p className="dashboard-section__copy">Keep the small stuff visible so the content work doesn’t drift away from you.</p>
               </div>
-            </div>
-
+         
             <form className="dashboard-form" onSubmit={addTask}>
               <input className="dashboard-input" placeholder="Add a new task" value={draftTask} onChange={(event) => setDraftTask(event.target.value)} />
               <button className="portfolio-button portfolio-button--primary" type="submit">Add task</button>
@@ -444,12 +441,10 @@ export default function PortfolioDashboard() {
           </section>
 
           <section id="photos" className="dashboard-section">
-            <div className="dashboard-section__header">
-              <div>
+                       <div>
                 <h3 className="dashboard-section__title">Imported photos</h3>
                 <p className="dashboard-section__copy">Bring in images from your computer and turn them into post drafts.</p>
-              </div>
-            </div>
+                    </div>
 
             <div className="dashboard-form">
               <input ref={fileInputRef} className="dashboard-input" type="file" accept="image/*" multiple onChange={handlePhotos} />
@@ -471,12 +466,10 @@ export default function PortfolioDashboard() {
           </section>
 
           <section id="ideas" className="dashboard-section">
-            <div className="dashboard-section__header">
-              <div>
+                      <div>
                 <h3 className="dashboard-section__title">Post ideas</h3>
                 <p className="dashboard-section__copy">Threads and Instagram ideas generated from your current tasks and photos.</p>
-              </div>
-
+          
               <button type="button" className="portfolio-button portfolio-button--secondary" onClick={generateIdeas}>
                 Refresh ideas
               </button>
@@ -500,12 +493,10 @@ export default function PortfolioDashboard() {
           </section>
 
           <section id="publish" className="dashboard-section">
-            <div className="dashboard-section__header">
-              <div>
+                     <div>
                 <h3 className="dashboard-section__title">Publish queue</h3>
                 <p className="dashboard-section__copy">This is the handoff point for publishing later. For Instagram, connect Meta’s official API in the backend when you’re ready.</p>
-              </div>
-            </div>
+                     </div>
 
             <div className="queue-list">
               {queue.length === 0 ? <article className="dashboard-empty">Nothing queued yet. Add a photo or an idea to create a draft.</article> : null}

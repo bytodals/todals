@@ -16,7 +16,6 @@ export function NotesSpace({ notes = [] }: NotesSpaceProps) {
     <section className="dashboard-module notes-space">
       <div className="module-header">
         <div>
-          <p className="site-kicker">BRAIN</p>
           <h2>Notes</h2>
         </div>
         <Link href="/dashboard/notes" className="site-link">
