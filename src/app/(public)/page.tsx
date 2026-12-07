@@ -9,8 +9,9 @@ export default function HomePage() {
     <>
       <Hero
         title="todals"
-        eyebrow="A PERSONAL ARCHIVE"
-        summary="A living archive for the beautifully unfinished. Notes from the margins of being chronically ill, chronically online, and still becoming."
+        subtitle="Cathedrals, compiled."
+        summary="UX/UI-focused software engineer building interfaces with the weight of stone and the pulse of signal."
+        detail="Design systems, WebGL, and products people feel before they read."
       />
 
       <div className="archive-ribbon" aria-label="Memento mori. Memento vivere. Restricted archive. UX / UI engineering.">
