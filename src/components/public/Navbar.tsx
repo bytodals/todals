@@ -14,7 +14,7 @@ export function Navbar() {
           <Link href="/work">Works</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/shop">Shop</Link>
-          </nav>
+        </nav>
 
         <p className="portfolio-nav__availability">
           <span aria-hidden="true">✦</span>

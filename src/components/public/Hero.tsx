@@ -42,11 +42,11 @@ export function Hero({ title, subtitle, summary, detail }: HeroProps) {
       <div
         className="public-hero__metadata"
         role="group"
-        aria-label="Based between Tokyo and Berlin"
+        aria-label="Location and project code"
       >
         <span className="public-hero__barcode" aria-hidden="true" />
-        <span>35.6762°N Tokyo</span>
-        <span>52.5200°N Berlin</span>
+        <span>35.6762°N Sweden</span>
+        <span>52.5200°N</span>
         <span className="public-hero__code">Code: 001-VSPR-GTHK</span>
       </div>
     </section>
