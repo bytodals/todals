@@ -1853,7 +1853,7 @@ button:focus-visible {
   }
 
   .public-hero__code {
-    justify-self:end;
+    justify-self:right;
     padding: 20px;
   }
 
