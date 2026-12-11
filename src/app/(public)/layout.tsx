@@ -5,8 +5,9 @@ import { Navbar } from '@/components/public/Navbar'
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="public-layout">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main className="public-layout__main">{children}</main>
+      <main id="main-content" className="public-layout__main">{children}</main>
       <Footer />
     </div>
   )

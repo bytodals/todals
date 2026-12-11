@@ -8,4 +8,13 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+out/
+dist/
+coverage/
+.vercel/
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
 .DS_Store
+  

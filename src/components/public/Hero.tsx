@@ -47,7 +47,6 @@ export function Hero({ title, subtitle, summary, detail }: HeroProps) {
         <span className="public-hero__barcode" aria-hidden="true" />
         <span>35.6762°N Sweden</span>
         <span>52.5200°N</span>
-        <span className="public-hero__code">Code: 001-VSPR-GTHK</span>
       </div>
     </section>
   )

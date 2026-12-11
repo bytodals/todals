@@ -1,18 +1,15 @@
 # Todals visual system
 
-The public, auth, and dashboard pages share a dark editorial archive aesthetic with wine-red and muted mauve accents. Shared design tokens live in [`globals.css`](../src/app/globals.css) in `:root`.
+Dark editorial archive. The portfolio reference uses square corners, blackletter section headings, uppercase serif project titles, purple labels, inset overviews and monospace metadata.
 
-## Theme tokens
+## Style structure
 
-- `--bg`, `--bg-soft`, `--panel`, and `--panel-strong` control the page and surface colors.
-- `--text`, `--text-soft`, and `--text-muted` set the text hierarchy.
-- `--primary`, `--accent`, `--accent-rgb`, `--surface-rgb`, `--border-rgb`, and `--color-wine` provide interactive and decorative colors.
-- `--font-display` uses UnifrakturMaguntia for primary headings, `--font-subheading` uses Inter for h2-h6, and `--font-body` and `--font-mono` are Space Grotesk and JetBrains Mono.
-- `--shell-width`, `--shell-gutter`, and `--section-space` set the responsive content width and rhythm.
-- `--radius-card` controls the shared card corner treatment.
+- `src/app/globals.css`: fonts, palette, global reset, buttons, focus, motion and shared layout tokens.
+- `src/styles/public.css`: navigation, hero, archive cards, social hub, footer and responsive public layouts.
+- `src/styles/workspace.css`: private dashboard and authentication components.
 
-Change these tokens first when adjusting the site's overall feel; component-specific rules should be reserved for intentional exceptions.
+Adjust shared tokens first. Public body text defaults to 16px, metadata to 14px. The hero uses a two-column grid with an independently sized artwork frame, then stacks on smaller screens. There are no autoplay animations. The original logo uses a bright CSS treatment on dark surfaces.
 
-## Responsive layout
+`reaper-source.svg` is the original source illustration; the rendered website uses `public/reaper.png`. Keep the separate `src/app/icon.svg` for Next.js favicon discovery.
 
-Primary headings across the public, auth, and dashboard routes use the display face; subheadings use Inter. Both render in lowercase. The public layout is fluid by default; at 900px, the dashboard/sidebar and practice cards stack, while at 680px the public hero and manifesto become single-column and navigation moves to a second row.
+The original hero/logo reference was not supplied; the current hero and logo treatment are proposals based on the actual available assets, not an exact reproduction of an unseen reference.

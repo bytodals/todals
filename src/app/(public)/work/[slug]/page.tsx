@@ -1,72 +1,29 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { projects } from '@/lib/constants'
+import Image from 'next/image'
+import { projects } from '@/content/projects'
 
-type CaseStudyPageProps = {
-  params: {
-    slug: string
-  }
+type Props = { params: { slug: string } }
+export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })) }
+export function generateMetadata({ params }: Props): Metadata {
+  const project = projects.find(p => p.slug === params.slug)
+  return project ? { title: project.title, description: project.summary } : { title: 'Project not found' }
 }
-
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }))
-}
-
-export default function CaseStudyPage({ params }: CaseStudyPageProps) {
-  const project = projects.find((item) => item.slug === params.slug)
-
-  if (!project) {
-    notFound()
-  }
-
-  const currentIndex = projects.findIndex((item) => item.slug === project.slug)
-  const nextProject = projects[(currentIndex + 1) % projects.length]
-
-  return (
-    <section className="site-shell site-section site-page__content">
-      <article className="site-card case-study">
-        <div className="case-study__hero" aria-hidden="true">
-          <div className="case-study__hero-copy">
-            <span>{project.category}</span>
-            <strong>{project.result}</strong>
-          </div>
-        </div>
-
-        <p className="site-kicker">CASE_STUDY</p>
-        <h1>{project.title}</h1>
-        <p className="site-copy">{project.description}</p>
-
-        <section className="case-study__section">
-          <h2>Problem</h2>
-          <p className="site-copy">The site needed a clean, confident public presence that could quickly convert social traffic into real interest.</p>
-        </section>
-
-        <section className="case-study__section">
-          <h2>Process</h2>
-          <p className="site-copy">The layout prioritizes mobile hierarchy, minimal navigation, and strong visuals over decorative complexity.</p>
-        </section>
-
-        <section className="case-study__section">
-          <h2>Result</h2>
-          <p className="site-copy">{project.result}. The page system is easy to extend with new work and more detailed galleries later.</p>
-        </section>
-
-        <section className="case-study__section">
-          <h2>Gallery</h2>
-          <div className="case-study__gallery">
-            {project.tags.map((tag) => (
-              <div key={tag} className="case-study__gallery-tile">
-                {tag}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="case-study__section case-study__next">
-          <span className="muted">Next project</span>
-          <Link href={`/work/${nextProject.slug}`}>{nextProject.title}</Link>
-        </section>
-      </article>
-    </section>
-  )
+export default function CaseStudyPage({ params }: Props) {
+  const project = projects.find(p => p.slug === params.slug)
+  if (!project) notFound()
+  const next = projects[(projects.indexOf(project) + 1) % projects.length]
+  return <article className="site-shell site-section case-study">
+    <Link href="/work" className="site-link">← Back to archive</Link>
+    <p className="site-kicker">[ Case study / {project.status} / {project.year} ]</p>
+    <h1>{project.title}</h1><p className="site-copy">{project.description}</p>
+    {project.image && <Image {...project.image} className="project-card__image" sizes="100vw" />}
+    <div className="project-card__overview"><dl>{project.overview.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></div>
+    {project.sections.map(section => <section key={section.title}><h2>{section.title}</h2><p>{section.content}</p></section>)}
+    <section><h2>Tools and disciplines</h2><ul className="tag-list">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul></section>
+    {project.status === 'Concept' && <p className="site-copy">This is a concept entry; measured outcomes and project evidence are not yet published.</p>}
+    {project.links?.map(link => <a className="site-button site-button--ghost" key={link.href} href={link.href}>{link.label} ↗</a>)}
+    <div className="case-study__next"><span>Next project</span><Link href={`/work/${next.slug}`}>{next.title} ↗</Link></div>
+  </article>
 }
