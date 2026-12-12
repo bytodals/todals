@@ -17,7 +17,7 @@
   z-index: 20;
   left: 1rem;
   top: 1rem;
-  padding: .75rem;
+  padding: .70rem;
   background: var(--primary);
   transform: translateY(-200%);
 }

@@ -19,7 +19,7 @@
     flex-direction: column;
   }
   .public-manifesto {
-    gap: 1rem;
+    gap: 0.8rem;
   }
   .project-card__overview dl > div {
     grid-template-columns: minmax(0,8rem) minmax(0,1fr);
@@ -50,7 +50,7 @@
     column-gap: 1.5rem;
   }
   .public-layout .hero-band .public-hero__title {
-    font-size: clamp(4.8rem, 12vw, 7rem);
+    font-size: clamp(4.5rem, 11vw, 6rem);
   }
 }
 
@@ -59,8 +59,8 @@
     grid-template-columns: minmax(0,1fr);
     grid-template-rows: auto auto auto;
     min-height: 0;
-    padding-top: 2rem;
-    gap: 1.2rem;
+    padding-top: 1rem;
+    gap: 1.0rem;
   }
   .hero-band .public-hero__copy {
     grid-column: 1;

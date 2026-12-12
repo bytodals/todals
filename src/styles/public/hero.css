@@ -16,30 +16,29 @@
 
   grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
   grid-template-rows: minmax(0, 1fr) auto;
-  column-gap: clamp(0.7rem, 3vw,3rem);
+  column-gap: clamp(0.6rem, 1.5vw,1.5rem);
 
-  min-height: clamp(30rem, 52vw, 44rem);
+  min-height: clamp(20rem, 36vw, 26rem);
 
   padding-top: clamp(0rem, 0vw, 0rem);
   padding-bottom: 0;
 
   /* Keep the hero content centered with generous side spacing. */
-  width: min(1200px, 80%);
+  width: min(1200px, 95%);
   margin-inline: auto;
-
   align-items: center;
 }
 
 .hero-band .public-hero__copy {
   position: relative;
-  z-index: 3;
+  z-index: 1;
   display: grid;
   min-width: 0;
-  width: 100%;
+  width: 95%;
   grid-column: 1;
   grid-row: 1;
   align-content: center;
-  padding-block: 1.5rem;
+  padding-block: 0.7rem;
 }
 
 .public-layout .hero-band .public-hero__title {
@@ -55,7 +54,7 @@
   font-family: var(--font-subheading, 'Inter', sans-serif);
   font-size: clamp(1.15rem, 2.5vw, 2rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.0;
   text-transform: uppercase;
 }
 
@@ -64,20 +63,19 @@
   max-width: 32rem;
   color: #c4bdca;
   font: 400 clamp(1rem, 1.2vw, 1.1rem)/1.65 var(--font-mono);
-  margin: .75rem 0 0;
+  margin: .55rem 0 0;
 }
 
 .hero-band .public-hero__detail {
-  margin-top: 0.3rem;
-  max-width: 29rem;
+  margin-top: 0.1rem;
+  max-width: 28rem;
 }
 
 .hero-band .public-hero .site-actions {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .7rem;
-  margin-top: 0.35rem;
+  gap: .6rem;
 }
 
 .hero-band .site-button--primary {
@@ -87,8 +85,8 @@
   font: 700 clamp(.875rem, 1.1vw, 1rem)/1.4 var(--font-subheading, 'Inter', sans-serif);
   letter-spacing: .01em;
   text-transform: uppercase;
-  padding: .8rem 1.1rem;
-  min-height: 44px;
+  padding: .8rem 1.2rem;
+  min-height: 40px;
 }
 
 .hero-band .site-button--primary:hover {
@@ -104,28 +102,28 @@
   text-underline-offset: .3rem;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 35px;
 }
 
 .hero-band .public-hero__metadata {
   position: relative;
   grid-column: 1;
-  grid-row: 2;
-  z-index: 3;
+  grid-row: 3;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .6rem clamp(.8rem, 2vw, 2rem);
+  gap: .5rem clamp(.7rem, 2vw, 2rem);
   color: #b2aab9;
   font: 400 .75rem/1.5 var(--font-mono);
   letter-spacing: .14em;
   text-transform: uppercase;
-  padding-block: 0 1.0rem;
+  padding-block: 0 1.2rem;
 }
 
 .hero-band .public-hero__barcode {
   width: 5rem;
-  height: 1.7rem;
+  height: 1.3rem;
   flex: none;
   background: repeating-linear-gradient(90deg, #a79cae 0 2px, transparent 2px 4px,
     #a79cae 4px 5px, transparent 5px 8px);
@@ -134,20 +132,19 @@
 
 .hero-band .public-hero__art {
   grid-column: 2;
-  grid-row: 1 / 3;
+  grid-row: 1 / 2;
   align-self: end;
   justify-self: start;
-  width: min(110%,46rem);
+  width: min(80%,36rem);
   min-width: 0;
-  padding-top: 2vh;
-  height: 90%;
+  height:85%;
   opacity: 30%;
 
 }
 
 .hero-band .public-hero__reaper {
   display: block;
-  width: 100%;
+  width: 90%;
   height: auto;
   object-fit: contain;
   box-shadow: 0 0 5px 5px rgba(94, 16, 16, 0.388);

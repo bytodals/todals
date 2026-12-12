@@ -43,7 +43,7 @@ export function Hero() {
               height={448}
               priority
               unoptimized
-              sizes="(max-width: 640px) 78vw, (max-width: 1000px) 37vw, 450px"
+              sizes="(max-width: 640px) 78vw, (max-width: 1000px) 32vw, 450px"
               className="public-hero__reaper"
             />
           </div>
