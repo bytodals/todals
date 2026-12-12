@@ -1,0 +1,91 @@
+/* Original sticky navigation and burgundy mark. */
+
+/* Original compact, translucent archive navigation. */
+
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  background: rgba(9, 7, 10, .82);
+  border-bottom: 1px solid var(--border-subtle, var(--border));
+}
+
+.portfolio-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 2.2vw, 2rem);
+  min-height: 3.75rem;
+}
+
+.portfolio-logo {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+/* Preserve the original burgundy SVG, without the previous white filter. */
+
+.portfolio-logo img {
+  display: block;
+  object-fit: contain;
+}
+
+.portfolio-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem clamp(.8rem, 2vw, 1.8rem);
+  font: .875rem/1.5 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.portfolio-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 160ms ease;
+}
+
+.portfolio-links a:hover {
+  color: var(--accent-light);
+}
+
+.portfolio-nav__availability {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 0 auto;
+  color: var(--text-soft);
+  font: .875rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.portfolio-nav__availability span {
+  color: #b94c61;
+  font-size: 1rem;
+}
+
+.portfolio-nav__contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-left: auto;
+  padding: .55rem .8rem;
+  border: 1px solid var(--border-normal, var(--border));
+  font: .875rem/1.4 var(--font-mono);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.portfolio-nav__contact:hover {
+  background: rgba(167, 107, 145, .12);
+  border-color: var(--accent);
+}

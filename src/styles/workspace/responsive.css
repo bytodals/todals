@@ -1,0 +1,44 @@
+/* Final workspace overrides and narrow-screen layout. */
+
+/* Keep the dashboard usable on small screens without introducing horizontal scroll. */
+
+.auth-layout {
+  min-height: 100vh;
+}
+
+.dashboard-grid {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr));
+  padding: 0;
+}
+
+.dashboard-module {
+  border-radius: 0;
+  min-width: 0;
+}
+
+.dashboard-nav__logout {
+  background: none;
+  cursor: pointer;
+}
+
+.idea-meta,.note-item time,.platform-badge,.post-meta,.link-category,.dashboard-sidebar__identity span {
+  font-size: .875rem;
+}
+
+@media (max-width: 900px) {
+  .dashboard-layout__frame {
+    display: block;
+  }
+  .dashboard-layout__sidebar {
+    gap: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dashboard-nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .dashboard-layout__main {
+    padding: 1rem;
+  }
+}

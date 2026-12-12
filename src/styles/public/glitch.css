@@ -1,0 +1,188 @@
+/* Reaper signal distortion. The original image remains in normal flow. */
+.hero-band .public-hero__art--glitch {
+  position: relative;
+  /* Visible signal interference immediately, even without hover. */
+  --glitch-offset: 12px;
+  --glitch-ghost-opacity: 0.30;
+  --glitch-slice-opacity: 0.76;
+  --glitch-ghost-speed: 5s;
+  --glitch-slice-speed: 4.8s;
+}
+
+.hero-glitch__stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Duplicate the baked artwork, not its surrounding hero background. */
+.hero-glitch__stage::before,
+.hero-glitch__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/reaper-hero.webp') center / 100% 100% no-repeat;
+}
+
+/* A lavender ghost drifts behind the sharper signal tears. */
+.hero-glitch__stage::before {
+  z-index: 1;
+  opacity: var(--glitch-ghost-opacity);
+  filter: sepia(1) hue-rotate(235deg) saturate(1.25);
+  animation: todals-ghost-drift var(--glitch-ghost-speed) ease-in-out infinite;
+}
+
+/* Only a narrow strip is shifted at a time; no full-image flashing. */
+.hero-glitch__stage::after {
+  z-index: 2;
+  opacity: var(--glitch-slice-opacity);
+  filter: sepia(1) hue-rotate(305deg) saturate(1.35);
+  animation: todals-signal-horizontal var(--glitch-slice-speed) steps(1, end) infinite;
+}
+
+@keyframes todals-ghost-drift {
+  0%, 100% { transform: translateX(calc(-1 * var(--glitch-offset))); }
+  35% { transform: translateX(var(--glitch-offset)); }
+  70% { transform: translateX(calc(-0.4 * var(--glitch-offset))); }
+}
+
+@keyframes todals-signal-horizontal {
+  0% {
+    clip-path: inset(9% 2% 88% 2%);
+    transform: translateX(calc(var(--glitch-offset) * 0.7));
+  }
+
+  16% {
+    clip-path: inset(24% 2% 73% 2%);
+    transform: translateX(calc(var(--glitch-offset) * -0.55));
+  }
+
+  32% {
+    clip-path: inset(39% 2% 58.5% 2%);
+    transform: translateX(calc(var(--glitch-offset) * 0.45));
+  }
+
+  48% {
+    clip-path: inset(54% 2% 43.5% 2%);
+    transform: translateX(calc(var(--glitch-offset) * -0.7));
+  }
+
+  64% {
+    clip-path: inset(68% 2% 29% 2%);
+    transform: translateX(calc(var(--glitch-offset) * 0.55));
+  }
+
+  80% {
+    clip-path: inset(82% 2% 14% 2%);
+    transform: translateX(calc(var(--glitch-offset) * -0.4));
+  }
+
+  100% {
+    clip-path: inset(9% 2% 88% 2%);
+    transform: translateX(calc(var(--glitch-offset) * 0.7));
+  }
+}
+/* Only pointer devices with genuine hover get the stronger effect. */
+@media (hover: hover) and (pointer: fine) {
+  .hero-band .public-hero__art--glitch:hover {
+    --glitch-offset: 23px;
+    --glitch-ghost-opacity: 0.40;
+    --glitch-slice-opacity: 0.86;
+    --glitch-ghost-speed: 3s;
+    --glitch-slice-speed: 3.2s;
+  }
+
+  .public-hero__art--glitch:hover .hero-glitch__stage::before {
+    animation-direction: reverse;
+  }
+
+  .public-hero__art--glitch:hover .hero-glitch__stage::after {
+    animation-name: todals-signal-vertical;
+  }
+}
+@keyframes todals-signal-vertical {
+  0% {
+    clip-path: inset(6% 86% 6% 2%);
+    transform: translateY(calc(var(--glitch-offset) * 0.55));
+  }
+
+  18% {
+    clip-path: inset(6% 68% 6% 20%);
+    transform: translateY(calc(var(--glitch-offset) * -0.45));
+  }
+
+  36% {
+    clip-path: inset(6% 52% 6% 36%);
+    transform: translateY(calc(var(--glitch-offset) * 0.35));
+  }
+
+  54% {
+    clip-path: inset(6% 34% 6% 54%);
+    transform: translateY(calc(var(--glitch-offset) * -0.55));
+  }
+
+  72% {
+    clip-path: inset(6% 18% 6% 70%);
+    transform: translateY(calc(var(--glitch-offset) * 0.4));
+  }
+
+  100% {
+    clip-path: inset(6% 86% 6% 2%);
+    transform: translateY(calc(var(--glitch-offset) * 0.55));
+  }
+}
+/* A native checkbox provides a persistent stop control without JavaScript.
+   Place the control over the artwork so it does not change the hero grid. */
+.hero-glitch__control {
+  position: absolute;
+  z-index: 3;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  color: var(--text, #f2eff5);
+  background: var(--bg, #0a090e);
+  border: 1px solid var(--border, #342d3b);
+  font: 400 0.75rem/1.4 var(--font-mono, monospace);
+  cursor: pointer;
+  user-select: none;
+}
+
+.hero-glitch__control::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid currentColor;
+  box-sizing: border-box;
+}
+
+.hero-glitch__pause:checked ~ .hero-glitch__control::before {
+  background: var(--accent-light, #dfc5ff);
+  box-shadow: inset 0 0 0 2px var(--bg, #0a090e);
+}
+
+.hero-glitch__pause:focus-visible ~ .hero-glitch__control {
+  outline: 2px solid var(--accent-light, #dfc5ff);
+  outline-offset: 3px;
+}
+
+/* Pausing restores the clean image rather than freezing a distorted frame. */
+.hero-glitch__pause:checked ~ .hero-glitch__stage::before,
+.hero-glitch__pause:checked ~ .hero-glitch__stage::after {
+  animation: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glitch__stage::before,
+  .hero-glitch__stage::after,
+  .hero-glitch__pause,
+  .hero-glitch__control {
+    display: none;
+    animation: none;
+  }
+}

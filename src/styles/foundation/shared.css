@@ -1,0 +1,62 @@
+/* Shared layout, buttons, cards and metadata. */
+
+.site-shell {
+  width: min(var(--shell-width), calc(100% - 2 * var(--shell-gutter)));
+  margin-inline: auto;
+}
+
+.site-section {
+  padding-block: var(--section-space);
+}
+
+.site-copy,.muted {
+  color: var(--text-muted);
+}
+
+.site-card,.auth-card,.dashboard-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+
+.site-link,.site-button {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: transparent;
+  font-size: .875rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.site-button--primary {
+  background: var(--primary);
+  border-color: var(--accent);
+  color: white;
+}
+
+.site-button:hover,.site-link:hover,.site-button[aria-pressed='true'] {
+  border-color: var(--accent-light);
+  background: #38234e;
+}
+
+.site-kicker {
+  color: var(--text-muted);
+  font: .875rem/1.5 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
