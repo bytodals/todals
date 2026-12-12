@@ -1,0 +1,29 @@
+/* Public page layout and heading defaults. */
+
+/* Public editorial layout: artwork, archive and content share the same grid rhythm. */
+
+.public-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.public-layout__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.public-layout h1,.public-layout h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  font-size: clamp(2.5rem,5vw,4.5rem);
+  margin-bottom: .8rem;
+}
+
+.public-layout h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem,2.4vw,2.4rem);
+  line-height: 1.15;
+}
