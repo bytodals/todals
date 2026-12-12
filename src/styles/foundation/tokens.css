@@ -31,7 +31,7 @@
   --font-serif: 'Newsreader', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --shell-width: 1440px;
+  --shell-width: 1400px;
   --shell-gutter: clamp(1rem, 3vw, 3rem);
-  --section-space: clamp(3rem, 6vw, 6rem);
+  --section-space: clamp(2rem, 5vw, 5rem);
 }
