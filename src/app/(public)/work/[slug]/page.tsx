@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { projects } from '@/content/projects'
+import { projects } from "@/content/projects"
 
 type Props = { params: { slug: string } }
 export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })) }

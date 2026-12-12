@@ -1,0 +1,37 @@
+/* Font imports, shared palette, font families and layout tokens. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap');
+
+/* Shared tokens: change the palette and type here, not in each component. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0a090e;
+  --bg-soft: #131019;
+  --panel: #15111a;
+  --panel-strong: #211a2b;
+  --text: #f2eff5;
+  --text-soft: #ddd5e2;
+  --text-muted: #b2aab9;
+  --border: #342d3b;
+  --primary: #49246b;
+  --primary-contrast: #fff;
+  --accent: #a77ad3;
+  --accent-light: #dfc5ff;
+  --accent-rgb: 167, 122, 211;
+  --border-rgb: 160, 145, 177;
+  --surface-rgb: 21, 17, 26;
+  --bg-secondary: var(--bg-soft);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-soft);
+  --border-normal: var(--border);
+  --border-subtle: #28232e;
+  --color-ink: var(--bg);
+  --font-display: 'UnifrakturMaguntia', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --shell-width: 1440px;
+  --shell-gutter: clamp(1rem, 3vw, 3rem);
+  --section-space: clamp(3rem, 6vw, 6rem);
+}

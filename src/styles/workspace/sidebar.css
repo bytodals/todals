@@ -1,0 +1,113 @@
+/* Dashboard shell, sidebar and navigation. */
+
+.dashboard-layout__frame {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.dashboard-layout__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-right: 1px solid rgba(var(--border-rgb), 0.12);
+  background: rgba(var(--surface-rgb), 0.75);
+}
+
+.dashboard-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.dashboard-sidebar__mark {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  border-radius: 0.8rem;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.dashboard-sidebar__identity {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.dashboard-sidebar__identity strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.dashboard-sidebar__identity span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dashboard-nav {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dashboard-nav a,
+.dashboard-nav__logout {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid transparent;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-nav a::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.75rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+  opacity: 0.45;
+}
+
+.dashboard-nav a[aria-current='page'] {
+  border-color: rgba(var(--accent-rgb), 0.2);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--text-primary);
+}
+
+.dashboard-nav a[aria-current='page']::before {
+  background: var(--primary);
+  opacity: 1;
+}
+
+.dashboard-nav__logout {
+  margin-top: auto;
+  border-top-color: rgba(var(--border-rgb), 0.12);
+  color: var(--text-muted);
+}
+
+.dashboard-nav__logout:hover {
+  color: var(--text-primary);
+}
+
+.dashboard-layout__main {
+  padding: 1.5rem;
+}
+
+.dashboard-module-stack,
+.dashboard-grid {
+  display: grid;
+  gap: 1rem;
+}

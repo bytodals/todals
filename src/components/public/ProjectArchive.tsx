@@ -2,8 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { projects } from '@/content/projects'
-import { CaseStudyCard } from './CaseStudyCard'
-
+import { CaseStudyCard } from '@/components/public/CaseStudyCard'
 export function ProjectArchive({ featured = false }: { featured?: boolean }) {
   const [filter, setFilter] = useState('All')
   const categories = ['All', ...Array.from(new Set(projects.map(p => p.category)))]

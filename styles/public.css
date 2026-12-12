@@ -13,7 +13,7 @@
 .portfolio-links a:hover,.portfolio-links a[aria-current='page'] { color: var(--accent-light); border-color: var(--accent-light); }
 .portfolio-nav__contact { white-space: nowrap; }
 .hero-band { background: radial-gradient(ellipse at 75% 45%,#22182d,transparent 58%),linear-gradient(115deg,#16111c,var(--bg)); border-bottom: 1px solid var(--border); }
-.public-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); align-items: center; gap: clamp(1.5rem,5vw,5rem); min-height: 650px; padding-block: clamp(3rem,6vw,6rem) 2rem; }
+.public-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); align-items: left; gap: clamp(1.5rem,5vw,5rem); min-height: 650px; padding-block: clamp(3rem,6vw,6rem) 2rem; }
 .public-hero__copy { min-width: 0; z-index: 1; }
 .public-layout .public-hero__title { font-size: clamp(5rem,12vw,11rem); line-height: .9; margin: .4rem 0 1rem; }
 .public-hero__subtitle { font-family: var(--font-serif); font-size: clamp(1.7rem,3vw,2.8rem); margin-bottom: 1rem; }
@@ -45,9 +45,9 @@
 .project-card__actions { margin-top: auto; padding-top: .3rem; }
 .project-card__image { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
 .archive-filters { margin-block: 0 1.5rem; }
-.capability-grid,.social-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
-.capability-grid article,.social-card { border: 1px solid var(--border); background: var(--panel); padding: 1.4rem; min-width: 0; }
-.capability-grid p,.social-card p { color: var(--text-muted); }
+.ty-grid,.social-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.ty-grid article,.social-card { border: 1px solid var(--border); background: var(--panel); padding: 1.4rem; min-width: 0; }
+.ty-grid p,.social-card p { color: var(--text-muted); }
 .social-card { display: flex; flex-direction: column; align-items: flex-start; }
 .social-card .site-button { margin-top: auto; }
 .social-embed { width: 100%; min-width: 0; margin-top: 1rem; }
@@ -66,8 +66,8 @@
 .site-footer__links { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; }
 .site-footer a:hover,.prose-page a:not(.site-button):hover { text-decoration: underline; }
 .link-list { display: grid; gap: .8rem; max-width: 36rem; }
-@media (max-width: 900px) { .portfolio-nav__contact { display: none; } .capability-grid,.social-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .project-card__overview dl > div { grid-template-columns: 1fr; gap: .15rem; } .public-hero { min-height: 0; } }
+@media (max-width: 900px) { .portfolio-nav__contact { display: none; } .ty-grid,.social-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .project-card__overview dl > div { grid-template-columns: 1fr; gap: .15rem; } .public-hero { min-height: 0; } }
 @media (max-width: 760px) { .portfolio-nav__inner { flex-wrap: wrap; gap: .2rem; padding-block: .5rem; } .portfolio-links { flex: 1; justify-content: flex-end; gap: .3rem .9rem; } .public-hero,.public-manifesto,.project-grid { grid-template-columns: 1fr; } .public-hero__frame { width: min(62vw,250px); } .public-hero__art { order: 2; } .public-hero__metadata { order: 3; } .site-shell__heading { align-items: flex-start; flex-direction: column; } .public-manifesto { gap: 1rem; } .project-card__overview dl > div { grid-template-columns: minmax(0,8rem) minmax(0,1fr); gap: .5rem; } }
-@media (max-width: 480px) { .portfolio-links { width: 100%; justify-content: space-between; flex-basis: 100%; margin: 0; } .portfolio-logo { margin-inline: auto; } .capability-grid,.social-grid { grid-template-columns: 1fr; } .project-card__overview dl > div { grid-template-columns: 1fr; gap: .2rem; } .public-layout .public-hero__title { font-size: clamp(4.5rem,21vw,6.5rem); } }
+@media (max-width: 480px) { .portfolio-links { width: 100%; justify-content: space-between; flex-basis: 100%; margin: 0; } .portfolio-logo { margin-inline: auto; } .ty-grid,.social-grid { grid-template-columns: 1fr; } .project-card__overview dl > div { grid-template-columns: 1fr; gap: .2rem; } .public-layout .public-hero__title { font-size: clamp(4.5rem,21vw,6.5rem); } }
 
 .public-layout .social-card__title { font: 400 clamp(1.6rem,2.4vw,2.4rem)/1.15 var(--font-serif); }

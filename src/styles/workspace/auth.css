@@ -1,0 +1,53 @@
+/* Authentication and shared workspace form styles. */
+
+.dashboard-layout {
+  min-height: 100vh;
+}
+
+.auth-shell,
+.dashboard-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.auth-layout {
+  background: var(--color-ink);
+}
+
+.auth-shell {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.auth-card {
+  width: min(520px, 100%);
+  background: rgba(var(--surface-rgb), 0.92);
+  border-color: rgba(var(--border-rgb), 0.14);
+  color: var(--text-primary);
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: #d7c1c4;
+}
+
+.auth-form input,
+.dashboard-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+  color: var(--text);
+}

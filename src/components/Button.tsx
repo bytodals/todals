@@ -9,7 +9,7 @@ export function SocialEmbed({ platform, url }: { platform: EmbedPlatform; url: s
   // Use only canonical, validated URLs. Provider code runs in an isolated frame,
   // not in the parent document where it could access the site's DOM or session.
   const markup = platform === 'Instagram'
-    ? `<blockquote class="instagram-media" data-instgrm-permalink="${safe}" data-instgrm-version="14"><a href="${safe}">View on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script>`
+    ? `<blockquote class="instagram-media" data-instagram-permalink="${safe}" data-instagram-version="14"><a href="${safe}">View on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script>`
     : platform === 'Threads'
       ? `<blockquote class="text-post-media" data-text-post-permalink="${safe}" data-text-post-version="0" id="ig-tp-${safe.split('/').filter(Boolean).pop()}"><a href="${safe}">View on Threads</a></blockquote><script async src="https://www.threads.com/embed.js"></script>`
       : `<blockquote class="tiktok-embed" cite="${safe}" data-unique-id="${safe.split('@')[1]}" data-embed-type="creator"><section><a href="${safe}">View on TikTok</a></section></blockquote><script async src="https://www.tiktok.com/embed.js"></script>`

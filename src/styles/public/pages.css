@@ -1,0 +1,69 @@
+/* Prose, case studies, footer and links page. */
+
+.public-footer-cta {
+  padding: clamp(2rem,5vw,4rem);
+  background: radial-gradient(ellipse at top right,#2b1d3d,var(--panel));
+}
+
+.prose-page,.case-study {
+  max-width: 950px;
+}
+
+.prose-page h2,.case-study h2 {
+  font-size: clamp(1.8rem,3vw,2.5rem);
+  margin-top: 2rem;
+}
+
+.case-study .site-kicker {
+  margin-top: 1.5rem;
+}
+
+.case-study__next {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  margin-top: 3rem;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  border: 1px solid var(--border);
+  padding: .4rem .8rem;
+}
+
+.site-footer {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-block: 2rem;
+  font-size: .875rem;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+}
+
+.site-footer a:hover,.prose-page a:not(.site-button):hover {
+  text-decoration: underline;
+}
+
+.link-list {
+  display: grid;
+  gap: .8rem;
+  max-width: 36rem;
+}
