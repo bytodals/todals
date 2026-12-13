@@ -1,69 +1,66 @@
+'use client'
 
-type QuickLink = {
-  id: string
-  label: string
-  url: string
-  category: 'analytics' | 'editing' | 'support' | 'social'
-  icon?: string
-}
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
-const DEFAULT_LINKS: QuickLink[] = [
-  {
-    id: '1',
-    label: 'Throne',
-    url: 'https://throne.com/todals',
-    category: 'support',
-  },
-  {
-    id: '2',
-    label: 'Ko-fi',
-    url: 'https://ko-fi.com/todals',
-    category: 'support',
-  },
-  {
-    id: '3',
-    label: 'Instagram Insights',
-    url: 'https://instagram.com/todals/insights',
-    category: 'analytics',
-  },
-  {
-    id: '4',
-    label: 'Threads',
-    url: 'https://threads.net/@todals',
-    category: 'social',
-  },
+const items = [
+  { href: '/', label: 'Portfolio' },
+  { href: '/dashboard', label: 'Home' },
+  { href: '/dashboard/content', label: 'Content' },
+  { href: '/dashboard/links', label: 'Links' },
 ]
 
-type QuickLinksProps = {
-  links?: QuickLink[]
-}
+export function Sidebar() {
+  const pathname = usePathname()
 
-export function QuickLinks({ links = DEFAULT_LINKS }: QuickLinksProps) {
   return (
-    <section className="dashboard-module quick-links">
-      <div className="module-header">
-        <div>
-          <h2>Quick links</h2>
-        </div>
-      </div>
+    <aside className="dashboard-layout__sidebar">
+      <Link
+        className="dashboard-sidebar__brand"
+        href="/dashboard"
+      >
+        <span
+          className="dashboard-sidebar__mark"
+          aria-hidden="true"
+        >
+          T
+        </span>
 
-      <div className="module-content">
-        <div className="links-grid">
-          {links.map((link) => (
-            <a
-              key={link.id}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="quick-link-button"
-              title={link.label}
-            >
-              <span>{link.label}</span>
-              <span className="link-category">{link.category}</span>
+        <span className="dashboard-sidebar__identity">
+          <strong>Todals</strong>
+          <span>Workspace</span>
+        </span>
+      </Link>
+
+      <nav
+        className="dashboard-nav"
+        aria-label="Dashboard navigation"
+      >
+        {items.map((item) =>
+          item.href === '/' ? (
+            <a key={item.href} href={item.href}>
+              {item.label}
             </a>
-          ))}
-        </div>
-      </div>
-    </section>
+          ) : (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={
+                pathname === item.href ? 'page' : undefined
+              }
+            >
+              {item.label}
+            </Link>
+          )
+        )}
+      </nav>
+
+      <Link
+        className="dashboard-nav__logout"
+        href="/login"
+      >
+        Log out
+      </Link>
+    </aside>
   )
 }

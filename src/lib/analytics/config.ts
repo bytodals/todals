@@ -1,11 +1,18 @@
-const ga = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? ''
-const hj = process.env.NEXT_PUBLIC_HOTJAR_ID?.trim() ?? ''
+// Public IDs only. Never put access tokens or account secrets here.
+const rawGA = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? ''
+const rawContentsquare = process.env.NEXT_PUBLIC_CONTENTSQUARE_TAG_ID?.trim() ?? ''
+export const gaId = /^G-[A-Z0-9]+$/.test(rawGA) ? rawGA : ''
+export const contentsquareTagId = /^[a-fA-F0-9]{12,64}$/.test(rawContentsquare) ? rawContentsquare : ''
+const rawPinterest = process.env.NEXT_PUBLIC_PINTEREST_TAG_ID?.trim() ?? ''
+export const pinterestTagId = /^\d+$/.test(rawPinterest) ? rawPinterest : ''
+export const enableVercel = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true'
 
-export const GA_ID = /^G-[A-Z0-9]+$/i.test(ga) ? ga : null
-export const HOTJAR_ID = /^\d+$/.test(hj) && Number.isSafeInteger(Number(hj)) && Number(hj) > 0 ? Number(hj) : null
+export function isPublicPath(path: string) {
+  const normalized = path.replace(/\/+$/, '') || '/'
+  return ['/', '/about', '/contact', '/links', '/socials', '/work', '/shop', '/privacy'].includes(normalized) || /^\/work\/[^/]+$/.test(normalized)
+}
 
-// NODE_ENV alone is not enough: Vercel preview builds are production builds too.
-export function trackingEnabled(): boolean {
-  return process.env.NODE_ENV === 'production' &&
-    ['todals.com', 'www.todals.com'].includes(window.location.hostname)
+// Even production builds on preview hosts must not collect visitor data.
+export function trackingEnabled(hostname: string) {
+  return process.env.NODE_ENV === 'production' && ['todals.com', 'www.todals.com'].includes(hostname.toLowerCase())
 }

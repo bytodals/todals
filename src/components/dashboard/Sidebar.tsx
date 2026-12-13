@@ -23,8 +23,13 @@ export function Sidebar() {
         </span>
       </Link>
       <nav className="dashboard-nav" aria-label="Dashboard navigation">
-        {items.map((item) => (
-          <Link
+        {items.map((item) =>
+          item.href === '/' ? (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ) : (
+            <Link
             key={item.href}
             href={item.href}
             aria-current={pathname === item.href ? 'page' : undefined}

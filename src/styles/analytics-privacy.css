@@ -1,0 +1,46 @@
+/* Scoped to the new privacy controls. Existing design tokens are reused. */
+.todals-privacy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  justify-content: flex-end;
+  padding-block: .75rem 1.5rem;
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+.todals-privacy-links button, .todals-privacy-links a {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  background: none;
+  border: 0;
+  padding: .25rem 0;
+}
+.todals-consent {
+  position: fixed;
+  inset: auto var(--shell-gutter) 1rem auto;
+  z-index: 1000;
+  width: min(36rem, calc(100% - 2 * var(--shell-gutter)));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: clamp(1rem, 3vw, 1.5rem);
+  box-shadow: 0 12px 48px #0008;
+  font: 1rem/1.5 var(--font-body);
+}
+.todals-consent h2 { font: 700 1.5rem/1.25 var(--font-serif); margin: 0 0 .6rem; }
+.todals-consent p { margin: 0 0 .75rem; }
+.todals-consent__kicker { color: var(--accent-light); font: .875rem/1.4 var(--font-mono); }
+.todals-consent a { color: var(--accent-light); text-decoration: underline; }
+.todals-consent__choices { border: 1px solid var(--border); padding: .8rem; margin: 1rem 0 0; min-width: 0; }
+.todals-consent__choices legend { padding-inline: .35rem; }
+.todals-consent__choices label { display: flex; gap: .75rem; align-items: flex-start; margin: .5rem 0; }
+.todals-consent__choices input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); margin: .2rem 0 0; }
+.todals-consent__choices small { display: block; font-size: .875rem; color: var(--text-muted); }
+.todals-consent__actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.todals-consent__actions button { padding: .55rem .85rem; min-height: 44px; border: 1px solid var(--accent); color: var(--text); background: var(--panel-strong); font: inherit; }
+.todals-consent__actions button:hover { background: var(--primary); }
+@media (max-width: 480px) { .todals-consent__actions button { flex: 1 1 45%; } }
