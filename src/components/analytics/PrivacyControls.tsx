@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONSENT_KEY, DENIED, clearVendorStorage, readConsent, sameConsent, writeConsent, type Consent } from '@/lib/analytics/consent'
 import { trackingEnabled } from '@/lib/analytics/config'
-import Analytics from './Analytics'
+import Analytics from './analytics'
 import { disableGoogleAnalytics } from './GoogleAnalytics'
 
 export default function PrivacyControls() {

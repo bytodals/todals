@@ -1,0 +1,5 @@
+/* Stylesheet entry point. Keep the import order to preserve the cascade. */
+@import '../styles/foundation/tokens.css';
+@import '../styles/foundation/base.css';
+@import '../styles/foundation/shared.css';
+@import '../styles/foundation/accessibility.css';
