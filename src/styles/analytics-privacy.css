@@ -1,0 +1,17 @@
+/* Scoped to privacy controls; uses the existing TODALS design tokens. */
+.todals-privacy-link { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; padding: 0 0 1.5rem; }
+.todals-privacy-link button { appearance: none; background: transparent; border: 0; color: var(--text-soft, #d3c4cc); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; min-height: 44px; padding: .5rem 0; }
+.todals-privacy { position: fixed; z-index: 1000; right: 1rem; bottom: 1rem; width: min(35rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; padding: clamp(1rem, 3vw, 1.75rem); background: var(--panel-strong, #171019); color: var(--text, #f6f0f2); border: 1px solid var(--accent, #a76b91); box-shadow: 0 16px 70px #0009; border-radius: .5rem; font-size: 1rem; line-height: 1.5; }
+.todals-privacy h2 { font-size: clamp(1.35rem, 4vw, 1.75rem); margin: .25rem 0 .75rem; line-height: 1.2; }
+.todals-privacy p { margin: 0 0 .75rem; }
+.todals-privacy__eyebrow { font-family: var(--font-mono, monospace); font-size: .875rem; letter-spacing: .1em; color: var(--accent-light, #c995b4); }
+.todals-privacy__options { border-top: 1px solid #ffffff24; padding-top: .75rem; }
+.todals-privacy__options label { display: flex; align-items: flex-start; gap: .75rem; padding: .75rem 0; border-top: 1px solid #ffffff24; cursor: pointer; }
+.todals-privacy__options input { width: 1.25rem; height: 1.25rem; flex-shrink: 0; accent-color: var(--accent-light, #c995b4); margin-top: .2rem; }
+.todals-privacy__options small { display: block; font-size: .875rem; color: var(--text-soft, #d3c4cc); }
+.todals-privacy__actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.todals-privacy__actions button { flex: 1 1 9rem; min-height: 44px; padding: .55rem .75rem; border: 1px solid var(--accent-light, #c995b4); border-radius: .25rem; background: var(--bg-soft, #130d12); color: var(--text, #f6f0f2); font: inherit; cursor: pointer; }
+.todals-privacy__actions button:hover { background: var(--primary, #4a101f); }
+.todals-privacy :focus-visible, .todals-privacy-link :focus-visible { outline: 2px solid #f6c3e1; outline-offset: 3px; }
+.todals-privacy .todals-privacy__details { margin: .75rem 0 0; font-size: .875rem; }
+.todals-privacy__details a { text-decoration: underline; text-underline-offset: .2em; }
