@@ -98,6 +98,9 @@ export function SocialEmbed({
             color: #37204c;
           }
         </style>
+        <script defer src="https://t.contentsquare.net/uxa/790d7caeadd12.js"></script>
+
+
       </head>
 
       <body>
