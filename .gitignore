@@ -17,17 +17,4 @@ coverage/
 *.log
 *.tsbuildinfo
 .DS_Store
-# TypeScript build cache
-*.tsbuildinfo
-
-# Next.js
-.next/
-out/
-
-# Dependencies
-node_modules/
-
-# Local environment variables
-.env.local
-.env.*.local
   

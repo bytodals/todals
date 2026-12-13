@@ -1,0 +1,151 @@
+/* Hero composition; the frame is already in the image. */
+
+/* HOME HERO — original editorial composition, scaled for desktop.
+   The copy and art share a grid; neither needs to overlap the other. */
+
+.hero-band {
+  background: radial-gradient(ellipse at 30% 45%, rgba(87, 57, 91, .16), transparent 58%),
+    linear-gradient(110deg, #151019 0%, #100c14 58%, #0c0a10 100%);
+  overflow: hidden;
+}
+
+.hero-band .public-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: clamp(0.6rem, 1.5vw,1.5rem);
+
+  min-height: clamp(20rem, 36vw, 26rem);
+
+  padding-top: clamp(0rem, 0vw, 0rem);
+  padding-bottom: 0;
+
+  /* Keep the hero content centered with generous side spacing. */
+  width: min(1200px, 95%);
+  margin-inline: auto;
+  align-items: center;
+}
+
+.hero-band .public-hero__copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  width: 95%;
+  grid-column: 1;
+  grid-row: 1;
+  align-content: center;
+  padding-block: 0.7rem;
+}
+
+.public-layout .hero-band .public-hero__title {
+  margin: 0;
+  color: #f6f0f2;
+  font: 400 clamp(5.75rem, 12.5vw, 12rem)/.9 var(--font-display);
+  letter-spacing: 0;
+}
+
+.public-layout .hero-band .public-hero__subtitle {
+  margin: .55rem 0 0;
+  color: #e6dfe7;
+  font-family: var(--font-subheading, 'Inter', sans-serif);
+  font-size: clamp(1.15rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.0;
+  text-transform: uppercase;
+}
+
+.hero-band .public-hero__summary,
+.hero-band .public-hero__detail {
+  max-width: 32rem;
+  color: #c4bdca;
+  font: 400 clamp(1rem, 1.2vw, 1.1rem)/1.65 var(--font-mono);
+  margin: .55rem 0 0;
+}
+
+.hero-band .public-hero__detail {
+  margin-top: 0.1rem;
+  max-width: 28rem;
+}
+
+.hero-band .public-hero .site-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .6rem;
+}
+
+.hero-band .site-button--primary {
+  border: 1px solid #9a6ad0;
+  border-radius: 0;
+  background: #593779;
+  font: 700 clamp(.875rem, 1.1vw, 1rem)/1.4 var(--font-subheading, 'Inter', sans-serif);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  padding: .8rem 1.2rem;
+  min-height: 40px;
+}
+
+.hero-band .site-button--primary:hover {
+  background: #68438d;
+  border-color: #b48ae1;
+}
+
+.hero-band .public-hero__contact-link {
+  color: #d3c4cc;
+  font: 400 1rem/1.5 var(--font-mono);
+  letter-spacing: .08em;
+  text-decoration: underline;
+  text-underline-offset: .3rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+}
+
+.hero-band .public-hero__metadata {
+  position: relative;
+  grid-column: 1;
+  grid-row: 3;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem clamp(.7rem, 2vw, 2rem);
+  color: #b2aab9;
+  font: 400 .75rem/1.5 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding-block: 0 1.2rem;
+}
+
+.hero-band .public-hero__barcode {
+  width: 5rem;
+  height: 1.3rem;
+  flex: none;
+  background: repeating-linear-gradient(90deg, #a79cae 0 2px, transparent 2px 4px,
+    #a79cae 4px 5px, transparent 5px 8px);
+}
+
+
+.hero-band .public-hero__art {
+  grid-column: 2;
+  grid-row: 1 / 2;
+  align-self: end;
+  justify-self: start;
+  width: min(80%,36rem);
+  min-width: 0;
+  height:85%;
+  opacity: 30%;
+
+}
+
+.hero-band .public-hero__reaper {
+  display: block;
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 0 5px 5px rgba(94, 16, 16, 0.388);
+}
