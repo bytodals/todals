@@ -1,7 +1,7 @@
 /* Shared layout, buttons, cards and metadata. */
 
 .site-shell {
-  width: min(var(--shell-width), calc(100% - 2 * var(--shell-gutter)));
+  width: min(var(--shell-width), calc(100% - 1 * var(--shell-gutter)));
   margin-inline: auto;
 }
 
@@ -16,15 +16,15 @@
 .site-card,.auth-card,.dashboard-card {
   background: var(--panel);
   border: 1px solid var(--border);
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 2vw, 1rem);
 }
 
 .site-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .75rem;
-  margin-top: 1.25rem;
+  gap: .70rem;
+  margin-top: 0.9rem;
 }
 
 .site-link,.site-button {
@@ -33,12 +33,12 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: .65rem 1rem;
+  padding: .60rem 1rem;
   border: 1px solid var(--border);
   color: var(--text);
   background: transparent;
   font-size: .875rem;
-  line-height: 1.35;
+  line-height: 1.0;
   text-align: center;
 }
 
@@ -58,5 +58,5 @@
   font: .875rem/1.5 var(--font-mono);
   letter-spacing: .12em;
   text-transform: uppercase;
-  margin-bottom: .6rem;
+  margin-bottom: .4rem;
 }

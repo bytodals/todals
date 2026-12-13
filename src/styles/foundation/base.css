@@ -10,7 +10,7 @@ html {
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 90vh;
   background: var(--bg);
   color: var(--text);
   font: 1rem/1.65 var(--font-body);

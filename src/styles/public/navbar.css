@@ -14,14 +14,14 @@
 .portfolio-nav__inner {
   display: flex;
   align-items: center;
-  gap: clamp(.8rem, 2.2vw, 2rem);
-  min-height: 3.75rem;
+  gap: clamp(.7rem, 2.0vw, 2rem);
+  min-height: 3.70rem;
 }
 
 .portfolio-logo {
   flex: none;
-  width: 44px;
-  min-height: 44px;
+  width: 40px;
+  min-height: 40px;
   display: grid;
   place-items: center;
 }
@@ -45,7 +45,7 @@
 }
 
 .portfolio-links a {
-  min-height: 44px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   transition: color 160ms ease;
@@ -75,9 +75,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 40px;
   margin-left: auto;
-  padding: .55rem .8rem;
+  padding: .40rem .7rem;
   border: 1px solid var(--border-normal, var(--border));
   font: .875rem/1.4 var(--font-mono);
   letter-spacing: .02em;
